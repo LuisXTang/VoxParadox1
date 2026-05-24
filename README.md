@@ -10,6 +10,7 @@ University of Southern California \
 
 [![ICML 2026](https://img.shields.io/badge/ICML-2026-1d4ed8.svg)](https://icml.cc/Conferences/2026)
 [![Paper](https://img.shields.io/badge/Paper-coming%20soon-AD1C18.svg)](#citation)
+[![Project Page](https://img.shields.io/badge/Project-Page-0EA5E9.svg)](https://voxparadox.github.io/)
 [![Dataset](https://img.shields.io/badge/🤗%20Dataset-IHP--Lab%2FVoxParadox-FFD21E.svg)](https://huggingface.co/datasets/IHP-Lab/VoxParadox)
 [![Models](https://img.shields.io/badge/🤗%20Models-coming%20soon-FFD21E.svg)](#)
 [![License](https://img.shields.io/badge/License-USC%20Research-228B22.svg)](LICENSE)
@@ -139,4 +140,4 @@ Meta HuBERT) retain their upstream licenses — see `af3/audio-flamingo/incl_lic
 
 ## Contact
 
-Open a GitHub issue or email pangj@usc.edu.
+Open a GitHub issue or email pangj@usc.edu or achaubey@usc.edu.
