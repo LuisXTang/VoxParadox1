@@ -61,6 +61,3 @@ the full upstream license texts.
   * Meta HuBERT (MIT License)
     https://github.com/facebookresearch/fairseq/tree/main/examples/hubert
     Components: hubert/
-
-The USC Research License above applies to original modifications, the PCLM
-implementation, the probing code, and the evaluation scripts.
