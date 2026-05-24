@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+
+# OS
+.DS_Store
+
+# Build artifacts
+*.egg-info/
+build/
+*.so
+*.o
+*.a
+*.dll
+*.dylib
+
+# Runtime outputs
+runs/
+wandb/
+probing/probing_output/
+probing/probing_output_*/
+**/probing_output/
+**/probing_output_*/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+.claude/

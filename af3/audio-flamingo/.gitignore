@@ -1,0 +1,26 @@
+__pycache__/
+.DS_Store
+core.*
+!core.py
+.cache/
+*.pyc
+
+# Build artifacts
+*.egg-info/
+build/
+*.so
+*.o
+*.a
+*.dll
+*.dylib
+
+runs
+wandb
+
+probing_output
+probing_output_vp
+probing_output_vp_dpo
+
+llava/data/**
+!llava/data/registry
+!llava/data/registry/**

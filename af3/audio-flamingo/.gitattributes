@@ -1,0 +1,6 @@
+# Empty — no LFS-tracked files in this release. Audio assets from the
+# upstream Audio Flamingo 3 demo app were dropped to keep the public repo
+# slim. If you re-enable the Gradio demo and add audio under static/, you
+# can re-add LFS filters here:
+#   *.wav filter=lfs diff=lfs merge=lfs -text
+#   *.mp3 filter=lfs diff=lfs merge=lfs -text

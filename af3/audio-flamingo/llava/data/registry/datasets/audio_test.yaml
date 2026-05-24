@@ -1,0 +1,47 @@
+VoxParadox-AQA:
+    _target_: llava.data.LLaVADataset
+    data_path: llava/data/VoxParadox/test.json
+
+MMSU-AQA:
+    _target_: llava.data.LLaVADataset
+    data_path: llava/data/MMSU/test.json
+
+RAVDESS-ER:
+    _target_: llava.data.LLaVADataset
+    data_path: llava/data/RAVDESS-ER/test.json
+
+MMAR-AQA:
+    _target_: llava.data.LLaVADataset
+    data_path: llava/data/MMAR/test.json
+
+CREMA-D-ER:
+    _target_: llava.data.LLaVADataset
+    data_path: llava/data/CREMA-D/test.json
+
+VoxParadoxRev-AQA:
+    _target_: llava.data.LLaVADataset
+    data_path: llava/data/VoxParadoxRev/test.json
+
+VoxParadox10-AQA:
+    _target_: llava.data.LLaVADataset
+    data_path: llava/data/VoxParadox10-AQA/test.json
+
+MMAUPro-AQA:
+    _target_: llava.data.LLaVADataset
+    data_path: llava/data/MMAUPro/test.json
+
+ParalinguisticProbing-AQA:
+    _target_: llava.data.LLaVADataset
+    data_path: llava/data/ParalinguisticProbing-AQA/test.json
+
+StressTest-AQA:
+    _target_: llava.data.LLaVADataset
+    data_path: llava/data/StressTest-AQA/test.json
+
+EmphAssess-AQA:
+    _target_: llava.data.LLaVADataset
+    data_path: llava/data/EmphAssess-AQA/test.json
+
+MMAR-Speech:
+    _target_: llava.data.LLaVADataset
+    data_path: llava/data/MMAR-Speech/test.json
