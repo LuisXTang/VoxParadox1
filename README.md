@@ -135,9 +135,6 @@ The layer-wise probing pipeline used in the paper is under `*/probing/`:
 Released under the **USC Research License** (research / non-profit use;
 commercial use requires a separate license). See [`LICENSE`](LICENSE).
 
-Third-party components (NVIDIA Audio Flamingo 3, Qwen2-Audio, Microsoft CLAP,
-Meta HuBERT) retain their upstream licenses — see `af3/audio-flamingo/incl_licenses/`.
-
 ## Contact
 
 Open a GitHub issue or email pangj@usc.edu or achaubey@usc.edu.
