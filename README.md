@@ -9,7 +9,7 @@ University of Southern California \
 <sub><sup>*</sup> Equal contribution</sub>
 
 [![ICML 2026](https://img.shields.io/badge/ICML-2026-1d4ed8.svg)](https://icml.cc/Conferences/2026)
-[![Paper](https://img.shields.io/badge/Paper-coming%20soon-AD1C18.svg)](#citation)
+[![Paper](https://img.shields.io/badge/Paper-arXiv-AD1C18.svg)](https://arxiv.org/abs/2605.27772)
 [![Project Page](https://img.shields.io/badge/Project-Page-0EA5E9.svg)](https://voxparadox.github.io/)
 [![Dataset](https://img.shields.io/badge/🤗%20Dataset-IHP--Lab%2FVoxParadox-FFD21E.svg)](https://huggingface.co/datasets/IHP-Lab/VoxParadox)
 [![Models](https://img.shields.io/badge/🤗%20Models-coming%20soon-FFD21E.svg)](#)
