@@ -79,18 +79,22 @@ def expand_audio_tokens(inputs: dict, model) -> dict:
 
 
 def build_conversation(question: str, choice_a: str, choice_b: str,
-                       choice_c: str, choice_d: str) -> list:
+                       choice_c: str, choice_d: str,
+                       letter_only_suffix: bool = False) -> list:
     """
     Build a Qwen2Audio conversation dict for processor.apply_chat_template.
 
-    Matches the training prompt format produced by ``train/data.py`` — a single
-    line of ``{question} (A): ... (D): .....`` with no extra ``Reply with only
-    the letter...`` instruction. Keeping train and eval in the same distribution
-    avoids a silent prompt-format shift at inference.
+    When ``letter_only_suffix`` is True, appends an instruction asking for the
+    answer letter only. Use this for off-the-shelf base models, which otherwise
+    emit free-form responses that the MCQ parser must guess at. PCLM/DPO
+    checkpoints are trained to emit ``(L): text`` and should be called with
+    ``letter_only_suffix=False`` to stay in-distribution with training.
     """
     labeled = [('A', choice_a), ('B', choice_b), ('C', choice_c), ('D', choice_d)]
     choices_str = ' '.join(f'({L}): {t}.' for L, t in labeled if t)
     text = f"{question} {choices_str}"
+    if letter_only_suffix:
+        text += "\nReply with only the letter of the correct option: (A), (B), (C), or (D)."
     return [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": [
@@ -158,6 +162,14 @@ def main():
 
     print(f"[eval rank{local_rank}] {len(my_samples)} samples to process")
 
+    # Base models need a letter-only instruction to give clean MCQ answers;
+    # PCLM/DPO checkpoints are trained to emit "(L): text" and should not be
+    # nudged off-distribution. Decide once from the loaded model config.
+    letter_only_suffix = not bool(getattr(model.config, "use_pclm", False))
+    if is_main:
+        print(f"[eval] letter_only_suffix={letter_only_suffix} "
+              f"(use_pclm={getattr(model.config, 'use_pclm', False)})")
+
     # ---- Inference ----
     rank_jsonl_path = os.path.join(args.output_dir, f"predictions_rank{local_rank}.jsonl")
     rank_jsonl = open(rank_jsonl_path, "a", encoding="utf-8")  # append so resume works
@@ -178,6 +190,7 @@ def main():
                 sample["question"],
                 sample["choice_a"], sample["choice_b"],
                 sample["choice_c"], sample["choice_d"],
+                letter_only_suffix=letter_only_suffix,
             )
             text = processor.apply_chat_template(
                 conversation, add_generation_prompt=True, tokenize=False
