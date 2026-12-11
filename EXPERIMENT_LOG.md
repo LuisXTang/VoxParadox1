@@ -50,3 +50,7 @@ NVIDIA/audio-flamingo 的 audio_flamingo_3 分支固定提交为 `1337fb9dfffe6e
 ## 2026-12-11 · G54 Qwen 环境准备
 
 用户的 JupyterLab 截图确认基础解释器 /root/miniconda3/bin/python 已有 torch 2.8.0+cu128，torchaudio、transformers、accelerate、librosa、soundfile、huggingface-hub 均未安装。新增 scripts/g54_qwen_one.sh，setup 在数据盘创建可读取基础包的专用 venv，one 使用固定 revision 和官方入口进行单条推理与评分。两步分别触发，已在 Windows 检查 Bash 与内嵌 Python 语法；远端执行结果待回传。
+
+## 2026-12-11 · SSH 接管与 Qwen 环境验收
+
+Windows 执行端以专用公钥、固定 ED25519 主机密钥和严格主机校验直接登录 G54。此前的指纹差异是扫描输出解析错误。远端起始提交为 d33b470，通过 Git bundle 快进至 7322fbb。镜像默认 HTTP pip 索引未返回可安装版本，最终以 PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple bash scripts/g54_qwen_one.sh setup 完成。数据盘专用 venv 为 /root/autodl-tmp/envs/vox-qwen，复用 torch 2.8.0+cu128，transformers 4.46.3、accelerate 0.34.2、librosa 0.10.2.post1。输出 PASS Qwen entry import，退出码 0。实测日志 /root/autodl-tmp/vox-logs/qwen-8PMOG5.log。此项仅验收环境及入口导入。
