@@ -28,3 +28,9 @@ python -B scripts/verify_voxparadox.py --source runs/data-review/49e3119/voxpara
 NVIDIA/audio-flamingo 的 audio_flamingo_3 分支固定提交为 `1337fb9dfffe6e40f1d204f137da71e7208b4742`。对照 Git 树，environment_setup.sh 与 pyproject.toml 分别和本项目的 blob bc71c780cff53dc24733a831bedf654e8add5fde、a4e436f999afc7ebfe2004ca81dce10d97fea880 一致。上游替换目录仅含 runtime/zero/mics.py，已原样补入 af3/audio-flamingo/llava/train/deepspeed_replace/，保留版权头。文件对应 DeepSpeed ZeRO/MiCS 实现。[固定提交原文件](https://github.com/NVIDIA/audio-flamingo/blob/1337fb9dfffe6e40f1d204f137da71e7208b4742/llava/train/deepspeed_replace/runtime/zero/mics.py)
 
 本地 Windows 验收：Git blob 为 `95a2ddd01dcc804a69f98f449221d5ff21a810cd`，Python 语法编译通过。从 AF3 根目录使用 Git Bash 执行安装脚本原 cp 命令，在临时模拟 deepspeed 目录成功生成 runtime/zero/mics.py，目标文件 SHA-256 为 `24bc05218dd75ba56b183c75d2c84046fbb5fa80f36ac427fc8f242d72ef1d14`。未安装大型依赖或运行推理。传输时应包含新增文件；Linux 上安装结束后核对目标文件、实际依赖版本、pip check、DeepSpeed/FlashAttention 与两条 AF3 入口导入，再做单样本验证。原有 torch、DeepSpeed、Triton 版本声明分歧尚待结合具体镜像验证。
+
+## 2026-12-11 · 复现代码已同步至 GitHub
+
+首次推送后，通过 git ls-remote 核实远端 main 与本地提交一致。服务器可从该版本取得原始 Git 历史、阶段 A 审查文档、数据适配与验收脚本，以及已恢复的 AF3 补件。[已核验提交 e21e251](https://github.com/LuisXTang/VoxParadox1/commit/e21e2519c45a45371e999628db574b9aca39d4c1)
+
+本地 main 跟踪个人仓库 origin/main，官方仓库保留为 upstream。runs/ 下的元数据、派生样本和验收日志按现有规则留在本地；服务器可按本日志的固定数据版本和命令重新生成。当前已完成本地数据合同及 AF3 补件验收，Linux/CUDA 环境和 GPU 单条推理仍待验证。
