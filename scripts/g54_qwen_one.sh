@@ -63,8 +63,11 @@ inputs = proc(text=prompt, audios=[wave], return_tensors="pt", sampling_rate=sr)
 count = (inputs.input_ids == Qwen2AudioConfig.from_pretrained(meta).audio_token_id).sum().item()
 if count != 1 or "feature_attention_mask" not in inputs:
     raise ValueError(f"Unexpected processor output: audio placeholders={count}, keys={list(inputs)}")
-print("Single audio placeholder verified, fetching model shards", flush=True)
-path = snapshot_download(**model, allow_patterns=["*.json", "*.txt", "*.safetensors"])
+print("Single audio placeholder verified", flush=True)
+path = os.environ.get("QWEN_MODEL_DIR")
+if not path:
+    print("Fetching model shards", flush=True)
+    path = snapshot_download(**model, allow_patterns=["*.json", "*.txt", "*.safetensors"])
 (out / "model-path").write_text(path)
 PY
     data=$(cat "$out/data-root")
