@@ -54,3 +54,7 @@ NVIDIA/audio-flamingo 的 audio_flamingo_3 分支固定提交为 `1337fb9dfffe6e
 ## 2026-12-11 · SSH 接管与 Qwen 环境验收
 
 Windows 执行端以专用公钥、固定 ED25519 主机密钥和严格主机校验直接登录 G54。此前的指纹差异是扫描输出解析错误。远端起始提交为 d33b470，通过 Git bundle 快进至 7322fbb。镜像默认 HTTP pip 索引未返回可安装版本，最终以 PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple bash scripts/g54_qwen_one.sh setup 完成。数据盘专用 venv 为 /root/autodl-tmp/envs/vox-qwen，复用 torch 2.8.0+cu128，transformers 4.46.3、accelerate 0.34.2、librosa 0.10.2.post1。输出 PASS Qwen entry import，退出码 0。实测日志 /root/autodl-tmp/vox-logs/qwen-8PMOG5.log。此项仅验收环境及入口导入。
+## 2026-12-11 · G54 Qwen 权重获取中
+
+在 AutoDL G54（RTX 6000D 84 GB，数据盘 `/root/autodl-tmp` 150 GB）上，Qwen 独立环境已通过入口导入；当前下载 `Qwen/Qwen2-Audio-7B-Instruct`。Hugging Face 固定 revision 为 `0a095220c30b7b31434169c3086508ef3ea5bf0a`。直连权重下载过慢，现用 `scripts/download_qwen_model.py` 从 ModelScope 并行获取，完成后逐文件与该 Hugging Face revision 的 SHA-256 或 Git blob SHA-1 核对。下载中不视为模型已验收，也尚无推理分数。服务器源码当前提交 `49205d6`，模型目标路径 `/root/autodl-tmp/models/qwen2-audio-7b-instruct`，输出放数据盘且不入 Git。
+
