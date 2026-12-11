@@ -1,0 +1,30 @@
+# VoxParadox 实验日志
+
+## 2026-12-11 · 阶段 A 已完成
+
+本地 Windows，源码基线为 main 分支 `2fed89d6e082264e6b4e569d44bff8cfad0d626a`。已只读核对执行指南、论文、仓库实现、公开数据元数据与评分脚本。审查结论、数据及模型 revision、未执行的验证命令见[阶段 A 全面审查](docs/feedback/PRECHECK.md)。
+
+发布清单含 2,000 个唯一 ID，十类各 200 条。AF3 安装脚本引用缺失目录，探针输入格式与公开 JSON 不一致。两处均已定位，尚未修复。数据集尚未导入，未安装实验环境或运行模型，当前没有实测准确率、峰值显存或耗时。
+
+本次组织调整新增项目规则、审查入口及 scripts/、runs/、analysis/、reports/。后续先准备固定版本的独立环境，验证 Qwen 单条推理和评分；AF3 部署前核对安装缺件与数据适配方案。
+
+### 后续记录格式
+
+每次运行追加日期和阶段，写明目标、执行主机、版本与参数、实际命令、输入输出路径、覆盖与异常、结论及待决定事项。仅计划执行的命令放入计划或审查文档。
+
+## 2026-12-11 · 数据适配与本地 CPU 验收通过
+
+Windows，源码基线同上。只获取数据 revision `49e3119ff4ce73ad879ab8d8924f0b7a7532222e` 的 voxparadox.json，SHA-256 为 `6fb4da8739347d7c046bf9b23302c8d510e250bd6f3745f3a80cc388c944e77b`。未下载音频或权重。无随机采样，单条取发布顺序第一条，20 条取每任务最先两条。服务器音频根目录暂用示例 /data/VoxParadox；部署时用真实绝对路径和新输出目录重新生成。
+
+```text
+python scripts/prepare_voxparadox.py --source runs/data-review/49e3119/voxparadox.json --output runs/data-review/accepted --audio-root /data/VoxParadox --include-full
+python -B scripts/verify_voxparadox.py --source runs/data-review/49e3119/voxparadox.json --output runs/data-review/accepted
+```
+
+两个命令退出码均为 0。产物位于 runs/data-review/accepted，其中 manifest.json 记录各文件摘要，verification.log 保存验收输出。对 1、20、2000 条分别比对公开记录、探针 ID、任务名、路径、完整问题与 GT；以模拟前向输出调用官方缓存标签读取函数，全部读回预期类别。重复 ID、答案歧义、空问题、越界路径均被拒绝。验收仅覆盖数据合同。后续 E2 需显式传 `--task-field task_name`；音频可读性、GPU 前向及实际张量覆盖仍待服务器验证。AF3 安装缺件留待用户确认。
+
+## 2026-12-11 · AF3 缺失的 DeepSpeed 替换文件已恢复
+
+NVIDIA/audio-flamingo 的 audio_flamingo_3 分支固定提交为 `1337fb9dfffe6e40f1d204f137da71e7208b4742`。对照 Git 树，environment_setup.sh 与 pyproject.toml 分别和本项目的 blob bc71c780cff53dc24733a831bedf654e8add5fde、a4e436f999afc7ebfe2004ca81dce10d97fea880 一致。上游替换目录仅含 runtime/zero/mics.py，已原样补入 af3/audio-flamingo/llava/train/deepspeed_replace/，保留版权头。文件对应 DeepSpeed ZeRO/MiCS 实现。[固定提交原文件](https://github.com/NVIDIA/audio-flamingo/blob/1337fb9dfffe6e40f1d204f137da71e7208b4742/llava/train/deepspeed_replace/runtime/zero/mics.py)
+
+本地 Windows 验收：Git blob 为 `95a2ddd01dcc804a69f98f449221d5ff21a810cd`，Python 语法编译通过。从 AF3 根目录使用 Git Bash 执行安装脚本原 cp 命令，在临时模拟 deepspeed 目录成功生成 runtime/zero/mics.py，目标文件 SHA-256 为 `24bc05218dd75ba56b183c75d2c84046fbb5fa80f36ac427fc8f242d72ef1d14`。未安装大型依赖或运行推理。传输时应包含新增文件；Linux 上安装结束后核对目标文件、实际依赖版本、pip check、DeepSpeed/FlashAttention 与两条 AF3 入口导入，再做单样本验证。原有 torch、DeepSpeed、Triton 版本声明分歧尚待结合具体镜像验证。
