@@ -62,3 +62,7 @@ Windows 执行端以专用公钥、固定 ED25519 主机密钥和严格主机校
 
 22:02 左右检查，ModelScope 权重下载运行约 15 分钟，速率波动大，GPU 尚未进入模型前向。依用户关于付费 GPU 利用率的指示，向下载进程发送 TERM 并确认进程退出。`/root/autodl-tmp/models/qwen2-audio-7b-instruct` 保留约 5.1 GB：第 5 分片完整（约 1.2 GB），第 1–4 分片各有 `.incomplete` 文件（约 259 MB、537 MB、1.6 GB、1.6 GB）。数据盘剩余约 144 GB。尚未执行与固定 Hugging Face revision 的逐文件哈希验收，未做单条或 20 条推理，故无 E1 分数。下次开机先检查实例与数据盘、续跑 `scripts/download_qwen_model.py`，完整哈希通过后再执行 `scripts/g54_qwen_one.sh one`；单条成功后才运行 20 条脚本。此次未触发服务器关机，由用户操作。
 
+## 2026-12-11 · Day 1 交接报告
+
+已把阶段 A、本地数据适配、AF3 补件、AutoDL G54 基础 GPU 验证、SSH、Qwen 环境、权重下载停工点和后续降本流程整合到 [Day 1 总结与续跑交接](docs/feedback_on_AutoDL/Day1总结报告.md)。报告将已实测事实、尚未执行的脚本和平台规则分开，并明确没有任何模型推理分数；不包含凭据。供新会话 Agent 先读，再核对本日志和服务器当前状态。
+
