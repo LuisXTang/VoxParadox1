@@ -58,3 +58,7 @@ Windows 执行端以专用公钥、固定 ED25519 主机密钥和严格主机校
 
 在 AutoDL G54（RTX 6000D 84 GB，数据盘 `/root/autodl-tmp` 150 GB）上，Qwen 独立环境已通过入口导入；当前下载 `Qwen/Qwen2-Audio-7B-Instruct`。Hugging Face 固定 revision 为 `0a095220c30b7b31434169c3086508ef3ea5bf0a`。直连权重下载过慢，现用 `scripts/download_qwen_model.py` 从 ModelScope 并行获取，完成后逐文件与该 Hugging Face revision 的 SHA-256 或 Git blob SHA-1 核对。下载中不视为模型已验收，也尚无推理分数。服务器源码当前提交 `49205d6`，模型目标路径 `/root/autodl-tmp/models/qwen2-audio-7b-instruct`，输出放数据盘且不入 Git。
 
+## 2026-12-11 · G54 夜间停工点
+
+22:02 左右检查，ModelScope 权重下载运行约 15 分钟，速率波动大，GPU 尚未进入模型前向。依用户关于付费 GPU 利用率的指示，向下载进程发送 TERM 并确认进程退出。`/root/autodl-tmp/models/qwen2-audio-7b-instruct` 保留约 5.1 GB：第 5 分片完整（约 1.2 GB），第 1–4 分片各有 `.incomplete` 文件（约 259 MB、537 MB、1.6 GB、1.6 GB）。数据盘剩余约 144 GB。尚未执行与固定 Hugging Face revision 的逐文件哈希验收，未做单条或 20 条推理，故无 E1 分数。下次开机先检查实例与数据盘、续跑 `scripts/download_qwen_model.py`，完整哈希通过后再执行 `scripts/g54_qwen_one.sh one`；单条成功后才运行 20 条脚本。此次未触发服务器关机，由用户操作。
+
