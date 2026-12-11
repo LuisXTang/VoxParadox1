@@ -42,3 +42,7 @@ NVIDIA/audio-flamingo 的 audio_flamingo_3 分支固定提交为 `1337fb9dfffe6e
 ## 2026-12-11 · AutoDL 实例已开机，等待远端实测
 
 实际主机为西北 B 区 G54。用户提供的控制台截图显示 RTX 6000D 单卡、运行中、健康正常、按量计费。用户确认其余配置沿用此前选择：150 GB 数据盘，Ubuntu 22.04、Python 3.12、PyTorch 2.8.0、CUDA 12.8 基础镜像。以上为配置记录，尚未通过远端终端验证。下一项为磁盘挂载、显卡识别和 CUDA 张量计算；尚无模型推理结果。
+
+## 2026-12-11 · G54 基础镜像 GPU 实算通过
+
+依据用户在 G54 的 JupyterLab 终端实测截图：nvidia-smi 识别 NVIDIA RTX 6000D，显存 85651 MiB，驱动 595.91.07。df -hT 显示系统盘 overlay 30G，数据盘 /dev/md0 为 XFS，挂载于 /root/autodl-tmp，总量及当时可用均显示 150G。基础环境为 Python 3.12.3、PyTorch 2.8.0+cu128，torch.version.cuda 为 12.8，CUDA 可用，设备计算能力为 (12, 0)。在 GPU 上创建 128×128 BF16 全一矩阵并自乘，取 [0, 0] 得 128.0，符合预期。此次仅验证基础镜像，尚未加载模型或验证 AF3 扩展。
