@@ -34,3 +34,7 @@ NVIDIA/audio-flamingo 的 audio_flamingo_3 分支固定提交为 `1337fb9dfffe6e
 首次推送后，通过 git ls-remote 核实远端 main 与本地提交一致。服务器可从该版本取得原始 Git 历史、阶段 A 审查文档、数据适配与验收脚本，以及已恢复的 AF3 补件。[已核验提交 e21e251](https://github.com/LuisXTang/VoxParadox1/commit/e21e2519c45a45371e999628db574b9aca39d4c1)
 
 本地 main 跟踪个人仓库 origin/main，官方仓库保留为 upstream。runs/ 下的元数据、派生样本和验收日志按现有规则留在本地；服务器可按本日志的固定数据版本和命令重新生成。当前已完成本地数据合同及 AF3 补件验收，Linux/CUDA 环境和 GPU 单条推理仍待验证。
+
+## 2026-12-11 · 阶段 A 收尾，等待规划审阅
+
+已整理[阶段 A 汇报](docs/feedback/阶段A总结与交接.md)，供网页端规划 Agent 独立审阅。交接时已复核本地数据验收日志。尚未租机或启动 GPU 实验；服务器选型、Linux 环境、两模型单条推理及 AF3 探针冒烟等待新指南。
