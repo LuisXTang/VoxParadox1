@@ -46,3 +46,7 @@ NVIDIA/audio-flamingo 的 audio_flamingo_3 分支固定提交为 `1337fb9dfffe6e
 ## 2026-12-11 · G54 基础镜像 GPU 实算通过
 
 依据用户在 G54 的 JupyterLab 终端实测截图：nvidia-smi 识别 NVIDIA RTX 6000D，显存 85651 MiB，驱动 595.91.07。df -hT 显示系统盘 overlay 30G，数据盘 /dev/md0 为 XFS，挂载于 /root/autodl-tmp，总量及当时可用均显示 150G。基础环境为 Python 3.12.3、PyTorch 2.8.0+cu128，torch.version.cuda 为 12.8，CUDA 可用，设备计算能力为 (12, 0)。在 GPU 上创建 128×128 BF16 全一矩阵并自乘，取 [0, 0] 得 128.0，符合预期。此次仅验证基础镜像，尚未加载模型或验证 AF3 扩展。
+
+## 2026-12-11 · G54 Qwen 环境准备
+
+用户的 JupyterLab 截图确认基础解释器 /root/miniconda3/bin/python 已有 torch 2.8.0+cu128，torchaudio、transformers、accelerate、librosa、soundfile、huggingface-hub 均未安装。新增 scripts/g54_qwen_one.sh，setup 在数据盘创建可读取基础包的专用 venv，one 使用固定 revision 和官方入口进行单条推理与评分。两步分别触发，已在 Windows 检查 Bash 与内嵌 Python 语法；远端执行结果待回传。
